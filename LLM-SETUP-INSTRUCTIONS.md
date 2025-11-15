@@ -50,6 +50,12 @@ When I say "clear variants collection":
 node cursor-command-example.js --clear
 ```
 
+When I say "enable popups" (FIRST TIME ONLY):
+```bash
+open https://variants.quick.shopify.io
+```
+Then tell user: "I've opened Variants in your browser. Please click the popup blocker icon in your browser's address bar and select 'Always allow popups from variants.quick.shopify.io'. Once done, you can post to variants!"
+
 IMPORTANT:
 Never include URLs in commands. User will drag-select the window to capture.
 ```
@@ -59,9 +65,11 @@ Never include URLs in commands. User will drag-select the window to capture.
 node cursor-command-example.js --list
 ```
 
-FIRST TIME SETUP:
-If browser blocks popup on first post:
-- Tell user to allow popups for variants.quick.shopify.io
-- Then simply run the submit command again (screenshots are saved)
-- After allowing popups once, it will work automatically
+FIRST TIME WORKFLOW:
+After user adds their first variant, before posting:
+1. Tell user: "Before we can post, we need to enable popups. Say 'enable popups'"
+2. Wait for user to say "enable popups"
+3. Run the enable popups command above
+4. After user confirms popups are enabled, they can say "post to variants"
+5. From then on, posting works automatically without the enable step
 
